@@ -1,35 +1,56 @@
+import { AspireLogo, NavDebitLogo, NavPaymentLogo } from '@/assets/icons';
+import { colors } from '@/src/core/theme/tokens';
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { Platform } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
+      initialRouteName="debit-card"
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: { height: Platform.select({ ios: 84, default: 64 }) },
+        tabBarActiveTintColor: colors.green,
+        tabBarInactiveTintColor: '#DDDDDD',
+      }}
+    >
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) => <AspireLogo width={20} height={20} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="debit-card"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Debit Card',
+          tabBarIcon: ({ color }) => <NavDebitLogo width={20} height={20} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="payments"
+        options={{
+          title: 'Payments',
+          tabBarIcon: ({ color }) => <NavPaymentLogo width={20} height={20} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="credit"
+        options={{
+          title: 'Credit',
+          tabBarIcon: ({ color }) => <AspireLogo width={20} height={20} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color }) => <AspireLogo width={20} height={20} color={color} />,
         }}
       />
     </Tabs>
   );
 }
+
+

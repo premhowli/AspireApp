@@ -1,0 +1,57 @@
+{
+  "cards": [
+    {
+      "id": "c1",
+      "holderName": "Mark Henry",
+      "number": "5647 3411 2413 2020",
+      "expiry": "12/20",
+      "cvv": "456",
+      "isFrozen": false,
+      "createdAt": "2025-10-20T10:30:00Z",
+      "updatedAt": "2025-10-20T10:30:00Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "t1",
+      "cardId": "c1",
+      "amount": 50,
+      "description": "Coffee Shop",
+      "merchant": "Starbucks",
+      "category": "Food & Dining",
+      "type": "debit",
+      "status": "completed",
+      "date": "2025-10-20T14:30:00Z"
+    },
+    {
+      "id": "t2",
+      "cardId": "c1",
+      "amount": 25,
+      "description": "Grocery Store",
+      "merchant": "Whole Foods",
+      "category": "Groceries",
+      "type": "debit",
+      "status": "completed",
+      "date": "2024-01-19T09:15:00Z"
+    }
+  ],
+  "spendingLimits": [
+    {
+      "id": "sl1",
+      "cardId": "c1",
+      "weeklyLimit": 1000,
+      "monthlyLimit": 5000,
+      "isActive": false,
+      "createdAt": "2024-01-15T10:30:00Z"
+    }
+  ],
+  "topUpHistory": [
+    {
+      "id": "tu1",
+      "amount": 3000,
+      "method": "bank_transfer",
+      "status": "completed",
+      "date": "2024-01-15T10:30:00Z"
+    }
+  ]
+}
