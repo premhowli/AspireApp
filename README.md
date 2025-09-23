@@ -25,7 +25,7 @@ npm run server:dev
 3) Start the app (you can choose platform in the Expo UI)
 
 ```bash
-npm start
+npm run android/ios
 ```
 
 Common scripts:
